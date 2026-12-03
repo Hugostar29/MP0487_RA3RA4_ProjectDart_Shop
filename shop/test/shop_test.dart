@@ -58,7 +58,7 @@ void main() {
       expect(validateProductId('0', 4), isNull);
       expect(validateProductId('5', 4), isNull);
       expect(validateProductId('abc', 4), isNull);
-      expect(validateProductId(null, 4), isNull);
+      expect(validateProductId('', 4), isNull);
     });
   });
 

@@ -65,13 +65,15 @@ double calculateFinalTotal(double subtotal, double discountAmount) {
 /// [productId] The ID of the product to find
 /// Returns the Product if found, null otherwise
 Product? findProductById(List<Product> catalog, int productId) {
-  if (productId >= 1 && productId < catalog.length) {
-    return catalog[productId];
+  if (productId > 0 && productId <= catalog.length) {
+    return catalog[productId- 1];
   }
-  return null;
+  else{
+ return null;
+  }
 }
 
-/// Validates user input as a valid product ID
+/// validates user input as a valid product ID
 /// 
 /// [input] The user input to parse
 /// [catalogLength] The number of products in the catalog
@@ -81,5 +83,5 @@ int? validateProductId(String? input, int catalogLength) {
   if (chosenId != null && chosenId >= 1 && chosenId <= catalogLength) {
     return chosenId;
   }
-  return chosenId;
+  return null;
 }
